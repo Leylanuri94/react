@@ -7,7 +7,18 @@ import BoxStart from "./components/box-start/BoxStart";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { FaPlus } from "react-icons/fa6";
 import Footer from "./components/footer/Footer";
+import { useEffect, useState } from "react";
 const App = () => {
+  const [allData, setAllData] = useState();
+
+  useEffect(() => {
+    fetch("https://dummyjson.com/products")
+      .then((res) => res.json())
+      .then((data) => {
+        setAllData(data.products);
+      });
+  }, []);
+
   return (
     <>
       <Header />
@@ -185,7 +196,10 @@ const App = () => {
               <span>Save 25%</span>
             </div>
             <div className="pricing">
-              <BoxStart />
+              {allData &&
+                allData.map((item) => (
+                  <BoxStart key={item.id} product={item} />
+                ))}
             </div>
           </div>
         </section>
@@ -246,7 +260,7 @@ const App = () => {
           </div>
         </section>
       </main>
-      <Footer/>
+      <Footer />
     </>
   );
 };
